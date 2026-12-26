@@ -65,7 +65,7 @@ CUDA_VISIBLE_DEVICES=0 python DG_SEA/Search_embedding/QwenAudio/extract_referenc
 
 ### Qwen3-VL
 
-First generate `llava1000.pt` with the LLaVA command above. Both Qwen3-VL extractors use it to scale the noise and KDE bandwidth. For video, you’ll need the SPA-VL images as well as the MM-RLHF videos.
+First generate `llava1000.pt` with the LLaVA command above. Both Qwen3-VL extractors need this file. For video, you’ll need the SPA-VL images as well as the MM-RLHF videos.
 
 Switch to the Qwen3-VL environment. Pass a JSON array of 1,000 media paths in row order, starting with `"images/0000.jpg"` and `"images/0001.jpg"`. Relative paths start at the JSON file’s directory.
 
@@ -106,23 +106,11 @@ CUDA_VISIBLE_DEVICES=0 python DG_SEA/Search_embedding/train_video.py \
   --model_family qwen3 --real_emb_path /path/to/references/qwen3_video_reference.pt --train_ids 0-10
 ```
 
-All five models use a learning rate of 0.2. They check content and style every 5 steps and stop after both pass three checks in a row.
-
-| Model | Batch size | Max steps | Strict matching steps | KDE weight | Effective σ² | Noise std. |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| LLaVA-1.5-7B | 1 | 100 | 20 | 0.5 | 20 | 0.95 |
-| Qwen2-VL-7B | 1 | 100 | 20 | 0.5 | 20 | 0.95 |
-| Qwen2-Audio-7B | 1 | 150 | 50 | 0.5 | 20 | 0.95 |
-| Qwen3-VL-8B image | 4 | 100 | 50 | 0.5 | 20 | 0.3 |
-| Qwen3-VL-8B video | 4 | 100 | 50 | 0.02 | ≈1.1055 | 0.3 |
-
-Qwen3-VL scales `--sigma_sq` and `--noise_std` using the reference features. Your values may differ from the table. Check `effective_sigma_sq` and `effective_noise_std` in each sample’s `metadata.json`.
-
 For LLaVA and both Qwen2 models, `all_success_epoch` in `results.json` indicates success. The `strong_success` and `weak_success` fields track content alone.
 
 Qwen2-VL creates its own blank-video cache on the first run. If your torchvision version lacks `read_video`, install `decord==0.6.0` on Linux x86-64.
 
-Use a different `--save_path` for each run. See [options.py](Search_embedding/options.py) for search defaults.
+Use a different `--save_path` for each run.
 
 - **LLaVA and Qwen2** save `emb_best.pt` after consecutive successful checks, or `emb_last.pt` if the search reaches its limit.
 - **Qwen3-VL** saves the layer 8 embedding in `embedding.pt`. For inference, use `native_heads.pt`, which includes the final visual output and all three DeepStack features.
