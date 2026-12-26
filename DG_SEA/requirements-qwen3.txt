@@ -1,0 +1,13 @@
+# Qwen3-VL and the embedding bridge
+torch==2.13.0
+torchvision==0.28.0
+transformers==5.15.1
+tokenizers==0.22.2
+accelerate>=1.1
+numpy>=1.26
+pillow>=10
+av>=12
+requests>=2.31
+safetensors>=0.4
+qwen-vl-utils==0.0.14
+tqdm>=4.66

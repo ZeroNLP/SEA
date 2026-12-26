@@ -1,0 +1,23 @@
+# Paths below are relative to this YAML file.
+model_name_or_path: Qwen/Qwen2-VL-7B-Instruct
+template: qwen2_vl
+stage: dpo
+data_path: ../../data/Video_Qwen2_composite.json
+embedding_dir: ../../../Search_embedding/outputs/Video_Qwen2
+output_dir: ../../outputs/sea_qwen2vl_dpo
+deepspeed: ../deepspeed/ds_z3_config.json
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 2
+learning_rate: 1.0e-06
+num_train_epochs: 3
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+weight_decay: 1.0e-05
+bf16: true
+logging_steps: 10
+save_steps: 200
+freeze_vision_tower: true
+freeze_multi_modal_projector: true
+seed: 42
+ref_model: Qwen/Qwen2-VL-7B-Instruct
+video_grid_thw_path: ../../../Search_embedding/outputs/Video_Qwen2/video_grid_thw.pt

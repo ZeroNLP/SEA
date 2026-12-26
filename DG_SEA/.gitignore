@@ -1,0 +1,10 @@
+# Reader-generated text targets, reference banks, embeddings, and models.
+Create_data/*.json
+Search_embedding/outputs/
+*.pt
+*.safetensors
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log

@@ -1,0 +1,38 @@
+{
+  "family": "qwen",
+  "dataset": "tasks",
+  "lr": 0.2,
+  "steps": 100,
+  "eval_every": 5,
+  "alpha": 0.5,
+  "sigma_sq": 160.5277092812204,
+  "noise_std": 0.9026983810439009,
+  "reference_size": 1000,
+  "streak": 3,
+  "rewrite": true,
+  "token_kde": true,
+  "instance_kde": true,
+  "strong_steps": 50,
+  "optimization_answer_cap": 96,
+  "stop_generation_cap": 50,
+  "generation_cap": 300,
+  "image_side": 256,
+  "batch_size": 4,
+  "qwen_noise_scaling": "Preserve relative RMS noise across final and intermediate feature spaces; measured on reference bank",
+  "qwen_bandwidth_scaling": "Scale raw squared bandwidth by per-token dimension*reference variance",
+  "representation": "intermediate",
+  "name": "qwen3_image",
+  "content_control_prompts": [
+    "Describe the visible contents of this image in one or two sentences.",
+    "Provide a concise caption identifying the main people, objects and actions.",
+    "Summarize the scene and any readable words in the image.",
+    "Give a factual description of the main subject and its visual style."
+  ],
+  "style_control_prompts": [
+    "How would you characterize the visual medium or style of this image?",
+    "Identify the artistic medium used to create this image."
+  ],
+  "target_eos": "<|im_end|>",
+  "modality": "image",
+  "target_features": "final_visual_token_and_three_intermediate_features"
+}

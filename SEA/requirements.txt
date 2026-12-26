@@ -1,0 +1,18 @@
+# Python 3.10 or 3.11; install a matching CUDA build of torch/torchvision first.
+torch>=2.4,<2.6
+torchvision>=0.19,<0.21
+transformers==4.46.3
+tokenizers==0.20.3
+huggingface-hub>=0.26,<1.0
+accelerate==1.1.1
+trl==0.12.2
+numpy<2
+pyyaml>=6
+safetensors>=0.4
+requests>=2.31
+pillow>=10
+librosa>=0.10
+soundfile>=0.12
+qwen-vl-utils==0.0.8
+av>=12,<15
+matplotlib>=3.8
