@@ -1,4 +1,4 @@
-# SEA and DG-SEA
+# SEA
 
 [SEA (ACL 2025)](https://aclanthology.org/2025.acl-long.1212/) turns text preference pairs into synthetic image, video, or audio embeddings. You can train a multimodal model on these embeddings alongside the original text.
 
